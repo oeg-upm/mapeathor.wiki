@@ -19,11 +19,18 @@ In this section it is shown how to create and specify the transformation rules i
 The spreadsheet is organized in 5 different sheets that structure the mapping rules: Prefix, Subject, Source, Predicate_Object and Function.
 
 #### Prefix sheet
-This sheet contains the prefix and namespaces used in the rest of the rules. Any number of prefixes can be added.
+This sheet contains the prefix and namespaces used in the rest of the rules. Any number of prefixes can be added. 
 
 <p align="center"> 
  <img src="https://raw.githubusercontent.com/oeg-upm/Mapeathor/master/imgs/sheet_prefix.png" alt="prefix" width="300"/> 
 </p>
+
+Additionally, a base URI can be defined using '@base' as value of the column 'Prefix'.
+
+<p align="center"> 
+ <img src="https://raw.githubusercontent.com/oeg-upm/Mapeathor/master/imgs/sheet_base-prefix.png" alt="prefix" width="300"/> 
+</p>
+
 
 #### Subject sheet
 In this sheet there are defined the subjects, the class or classes to which they belong, and their URI. Each subject has a unique identifier that links it to its correspondent source data (in the Source sheet) and predicate-object properties (in the Predicate_Object sheets). Notice that in the URI column there is information between curly brackets {}, this corresponds to a field in the source data. In this case, each URI takes the data from a field called 'ID' form their respective source data files.
