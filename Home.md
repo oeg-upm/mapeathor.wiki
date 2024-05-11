@@ -1,6 +1,6 @@
 # Mapeathor
 
-Mapeathor is a simple spreadsheet parser developed by the Ontology Engineering Group able to generate mapping rules in different mapping languages: R2RML, RML (with extension to functions from FnO) and its serialization, YARRRML. It provides straightforward way to create these mappings, specifying the transformation rules in spreadsheets, with the purpose of increasing the interoperability between the mapping languages as well as easing the creation process.
+Mapeathor is a simple spreadsheet parser developed by the Ontology Engineering Group able to generate mapping rules in different mapping languages: R2RML, RML (releases on [2014](https://rml.io/specs/rml/) and [2023](https://w3id.org/rml/portal)) and YARRRML. It provides straightforward way to create these mappings, specifying the transformation rules in spreadsheets, with the purpose of increasing the interoperability between the mapping languages as well as easing the creation process.
 
 
 <p align="center"> 
@@ -33,7 +33,7 @@ Additionally, a base URI can be defined using '@base' as value of the column 'Pr
 
 
 #### Subject sheet
-In this sheet there are defined the subjects, the class or classes to which they belong, and their URI. Each subject has a unique identifier that links it to its correspondent source data (in the Source sheet) and predicate-object properties (in the Predicate_Object sheets). Notice that in the URI column there is information between curly brackets {}, this corresponds to a field in the source data. In this case, each URI takes the data from a field called 'ID' form their respective source data files.
+In this sheet there are defined the subjects, the class(es) to which they belong, their URI, and optionally, their assigned named graph. Each subject has a unique identifier that links it to its correspondent source data (in the Source sheet) and predicate-object properties (in the Predicate_Object sheets). Notice that in the URI column there is information between curly brackets {}, this corresponds to a field in the source data. In this case, each URI takes the data from a field called 'ID' form their respective source data files.
 
 <p align="center"> 
  <img src="https://raw.githubusercontent.com/oeg-upm/Mapeathor/master/imgs/sheet_subject.png" alt="subject" width="380"/> 
@@ -49,7 +49,7 @@ This subject defines where the data is retrieved from. Every row must be assigne
 The rest of the example will use as a reference the first table.
 
 #### Predicate_object sheet
-This sheet contains the predicate-object properties linked to their correspondent subject. Optionally it can be added the datatype of the objects, and functions (referencing the ones specified in the Function sheet). It also allows specifying the joins between different subjects by their ID and the data's fields that are equal to perform the linking.
+This sheet contains the predicate-object properties linked to their correspondent subject. Optionally , the datatype and language of the objects can be added, as well as data transformation functions (referencing the ones specified in the Function sheet). It also allows specifying the joins between different subjects by their ID and the data's fields that are equal to perform the linking.
 
 <p align="center"> 
  <img src="https://raw.githubusercontent.com/oeg-upm/Mapeathor/master/imgs/sheet_pom.png" alt="predicate_object" width="550"/> 
@@ -73,7 +73,7 @@ With python:
 $ python3 -m pip install mapeathor
 
 # How to execute it. You can use a local XLSX file or a shared Google Spreadsheet URL
-$ python3 -m mapeathor -i [PATH or URL] -l [RML | R2RML | YARRRML] [-o PATH]
+$ python3 -m mapeathor -i [PATH or URL] -l [RML | RML2014 | R2RML | YARRRML] -o [PATH]
 
 # Help Menu
 $ python3 main.py -h 
