@@ -65,7 +65,7 @@ This sheet contains the functions that the mapping may want to make use of. Simi
 ### Running Mapeathor
 The easiest way of running Mapeathor is using the [web service](https://morph.oeg.fi.upm.es/demo/mapeathor) and the [Swagger](https://morph.oeg.fi.upm.es/tool/mapeathor/swagger/) instance. For CLI lovers, the service is available as a [PyPi package](https://pypi.org/project/mapeathor/) and Docker image. 
 
-#### Examples
+#### Example
 With python:
 
 ```BASH
@@ -77,22 +77,4 @@ $ python3 -m mapeathor -i [PATH or URL] -l [RML | RML2014 | R2RML | YARRRML] -o 
 
 # Help Menu
 $ python3 main.py -h 
-```
-
-With Docker:
-
-```BASH
-# Clone the repository
-$ git clone https://github.com/oeg-upm/Mapeathor
-
-# Install the docker image with docker-compose
-$ docker-compose up -d
-
-# Copy the XLSX files to data repository
-$ cp yourfiles ./data/
-
-# Execute it. You can use a local XLSX file or a shared Google Spreadsheet URL
-$ docker exec -it mapeathor ./run.sh [/Mapeathor/data/YOURFILE or URL ] [RML | R2RML | YARRRML] result/outputfile
-
-# Results will appear in result folder
 ```
